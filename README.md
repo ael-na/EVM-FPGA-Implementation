@@ -34,3 +34,6 @@ Create a new project in Xilinx Vivado.
 Import all files from the /rtl folder.
 Add the constraints file from /constraints.
 Run synthesis, implementation, and generate the bitstream to program your FPGA.
+
+
+![EVM Demo Video](docs/EVM.mp4)
