@@ -1,39 +1,73 @@
-FPGA-Based Electronic Voting Machine (EVM) 🗳️
-📌 Project Overview
-This project is a hardware-implemented Electronic Voting Machine (EVM) designed using Verilog HDL. The system is optimized for deployment on an FPGA board (Xilinx/Vivado) and features a robust security layer including a locking mechanism and duplicate voting prevention.
+# FPGA-Based Electronic Voting Machine (EVM)
 
-🚀 Key Features
-Modular Design: 7 core sub-modules working in synchronization for high reliability.
+## Project Overview
 
-Security Protocol:
-Duplicate Voting Prevention: Intelligent logic ensures that a single user cannot cast multiple votes.
-System Locking: A secure locking mechanism to prevent unauthorized access or tampering during the voting phase.
-Hardware Stability: Integrated Button Debouncing to eliminate mechanical signal noise from physical switches.
-Real-time Display: Uses a 7-Segment Controller with Binary-to-BCD conversion to show live vote counts.
+An FPGA-based Electronic Voting Machine designed using **Verilog HDL** for implementation on Xilinx FPGA platforms. The design follows a modular architecture and incorporates duplicate-voting prevention, system locking, button debouncing and real-time vote-count display.
 
-🛠️ Module Breakdown
-The system architecture follows a modular hierarchy:
-Clock Generator: Scales the high-speed FPGA on-board clock to a 1Hz reference.
-Button Debounce: Ensures clean signal transitions from physical switches.
-FSM (Finite State Machine): The central controller managing states like IDLE, VOTE, LOCKED, and RESULT.
-Binary to BCD: Converts binary vote totals for user-friendly decimal display.
-LED Driver: Provides visual status indicators for system states.
-7-Seg Controller: Drives the physical 4-digit or 2-digit 7-segment display.
+The project combines digital logic design, finite state machine (FSM) implementation and FPGA development concepts.
 
+## Key Features
 
-📂 Repository Structure
-/rtl: All Verilog source code (.v files).
-/constraints: FPGA pin mapping files (.xdc).
-/simulation: Proteus circuit simulation files (.pdsprj).
-/docs: Block diagrams and project documentation.
+- **Duplicate Voting Prevention:** Prevents a voter from casting multiple votes within the voting process.
+- **System Locking:** Implements a locking mechanism to restrict further voting and control access to the result state.
+- **Button Debouncing:** Eliminates unwanted signal transitions caused by mechanical switch noise.
+- **Real-Time Vote Display:** Displays vote counts using binary-to-BCD conversion and a seven-segment display controller.
+- **Modular Architecture:** Divides the design into independent Verilog modules for easier development and integration.
 
-💻 How to Run
-Simulation: Open the /simulation folder and run the Proteus project to see the circuit logic in action.
-Vivado Setup:
-Create a new project in Xilinx Vivado.
-Import all files from the /rtl folder.
-Add the constraints file from /constraints.
-Run synthesis, implementation, and generate the bitstream to program your FPGA.
+## Design Architecture
 
+The design consists of a top-level EVM module and seven supporting modules:
 
-![EVM Demo Video](docs/EVM.mp4)
+| Module | Function |
+|---|---|
+| Clock Generator | Generates 1 Hz and 2 Hz clock signals from the FPGA clock |
+| Button Debounce | Filters mechanical switch noise |
+| FSM (State Machine) | Controls voting states, locking and result display |
+| Binary-to-BCD | Converts binary vote counts into decimal representation |
+| LED Driver | Provides visual status indications |
+| Seven-Segment Controller | Controls the seven-segment display |
+| Supporting Logic | Integrates timing and display-related functionality |
+
+## Repository Structure
+
+```text
+EVM-FPGA-Implementation/
+│
+├── constraints/       # FPGA constraint files (.xdc)
+├── docs/              # Project documentation and demo video
+├── rtl/               # Verilog HDL source files
+├── sim/               # Proteus simulation project
+│
+└── README.md
+```
+
+## Tools & Technologies
+
+- **HDL:** Verilog
+- **FPGA Design Tool:** Xilinx Vivado
+- **Circuit Simulation:** Proteus
+- **Implementation Platform:** Xilinx FPGA
+
+## How to Run
+
+### FPGA Implementation (Vivado)
+
+1. Create a new project in Xilinx Vivado.
+2. Add the Verilog source files from the `rtl/` directory.
+3. Set `evm.v` as the top-level module.
+4. Add the FPGA constraint file from the `constraints/` directory.
+5. Run synthesis and implementation.
+6. Generate the bitstream for FPGA programming.
+
+### Circuit Simulation (Proteus)
+
+1. Open the `EVM.pdsprj` file inside the `sim/` directory using Proteus.
+2. Inspect the circuit configuration and run the simulation.
+
+## Project Demonstration
+
+[View EVM Demonstration Video](docs/EVM.mp4)
+
+---
+
+**Developed as an academic project using Verilog HDL and FPGA design concepts.**
